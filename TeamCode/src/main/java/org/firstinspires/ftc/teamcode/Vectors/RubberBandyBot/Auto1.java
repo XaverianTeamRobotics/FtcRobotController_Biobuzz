@@ -38,7 +38,7 @@ public class Auto1 extends LinearOpMode {
     private CRServo rollerI;
     private CRServo rollerF;
 
-    private Servo stick;
+    //private Servo stick;
 
     double leftPower;
     double rightPower;
@@ -67,12 +67,12 @@ public class Auto1 extends LinearOpMode {
          * to 'get' must correspond to the names assigned during the robot configuration
          * step (using the FTC Robot Controller app on the phone).
          */
-        leftDrive = hardwareMap.dcMotor.get("left_drive");
-        rightDrive = hardwareMap.dcMotor.get("right_drive");
+        leftDrive = hardwareMap.dcMotor.get("leftDrive");
+        rightDrive = hardwareMap.dcMotor.get("rightDrive");
         motorCatapult = hardwareMap.dcMotor.get("catapult");
-        rollerI = hardwareMap.crservo.get("rollerI");
-        rollerF = hardwareMap.crservo.get("rollerF");
-        stick = hardwareMap.servo.get("stick");
+        rollerI = hardwareMap.crservo.get("intake");
+        rollerF = hardwareMap.crservo.get("flower");
+        //stick = hardwareMap.servo.get("stick");
 
         /* Most robots need the motor on one side to be reversed to drive forward
          * If the robot is driving opposite directions than expected change

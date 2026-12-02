@@ -23,7 +23,7 @@ public class TeleOp1 extends LinearOpMode {
     private CRServo rollerI;
     private CRServo rollerF;
 
-    private Servo stick;
+    //private Servo stick;
 
     double leftPower;
     double rightPower;
@@ -54,8 +54,8 @@ public class TeleOp1 extends LinearOpMode {
     /*
      * These costants control the position of the stick flower mechanism.
      */
-    private static final double STICKOUT = 0.65;
-    private static final double STICKIN = 0.46;
+    //private static final double STICKOUT = 0.65;
+    //private static final double STICKIN = 0.46;
 
 
     @Override
@@ -63,12 +63,12 @@ public class TeleOp1 extends LinearOpMode {
         telemetry.addData("Status", "Initialized");
         telemetry.update();
 
-        leftDrive = hardwareMap.dcMotor.get("left_drive");
-        rightDrive = hardwareMap.dcMotor.get("right_drive");
+        leftDrive = hardwareMap.dcMotor.get("leftDrive");
+        rightDrive = hardwareMap.dcMotor.get("rightDrive");
         motorCatapult = hardwareMap.dcMotor.get("catapult");
         rollerI = hardwareMap.crservo.get("intake");
         rollerF = hardwareMap.crservo.get("flower");
-        stick = hardwareMap.servo.get("stick");
+        //stick = hardwareMap.servo.get("stick");
 
         leftDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         rightDrive.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -76,7 +76,7 @@ public class TeleOp1 extends LinearOpMode {
         rollerI.setDirection(DcMotorSimple.Direction.REVERSE);
         rollerF.setDirection(DcMotorSimple.Direction.FORWARD);
 
-        stick.setPosition(STICKIN);
+        //stick.setPosition(STICKIN);
 
         waitForStart();
         runtime.reset();
@@ -107,12 +107,12 @@ public class TeleOp1 extends LinearOpMode {
             rightDrive.setPower(rightPower);
 
             // Flower Stick control
-            if (gamepad1.a) {
+            /*if (gamepad1.a) {
                 stick.setPosition(STICKIN);
             } else if (gamepad1.x) {
                 stick.setPosition(STICKOUT);
             }
-
+*/
             //Intake control
             if (gamepad1.left_bumper) {
                 rollerI.setPower(in);
@@ -149,7 +149,7 @@ public class TeleOp1 extends LinearOpMode {
                 telemetry.addData("Catapult Status","Off");
             }
 
-            telemetry.addData("Stick Position", stick.getPosition());
+            //telemetry.addData("Stick Position", stick.getPosition());
             telemetry.update();
         }
     }
