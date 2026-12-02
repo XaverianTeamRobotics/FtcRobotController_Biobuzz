@@ -51,7 +51,7 @@ public class pedroMecanumBot extends OpMode {
         // El Math
         double servoRadians = wrappedTurretAngle * GEAR_RATIO;
 
-        /**
+        /*
          * Have to add/subtract servo angle goal angle from 0.5 because servo is
          * on [0,1] range rather than [-1,1] range, so 0.5 is the center
          *
@@ -64,8 +64,8 @@ public class pedroMecanumBot extends OpMode {
     public void loop() {
         follower.manual(
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
         );
         follower.update();
 
