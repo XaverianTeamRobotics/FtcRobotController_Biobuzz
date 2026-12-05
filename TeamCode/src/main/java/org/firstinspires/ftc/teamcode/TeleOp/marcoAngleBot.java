@@ -175,13 +175,13 @@ public class marcoAngleBot extends OpMode {
 
         if (gamepad1.right_trigger > 0) {
 
-            intake.setPower(1.0);
-            transfer.setPower(1.0);
+            intake.setPower(-1.0);
+            transfer.setPower(-1.0);
 
         } else if (gamepad1.left_trigger > 0) {
 
-            intake.setPower(-1.0);
-            transfer.setPower(-1.0);
+            intake.setPower(1.0);
+            transfer.setPower(1.0);
 
         } else {
 
@@ -195,11 +195,11 @@ public class marcoAngleBot extends OpMode {
 
         if (gamepad1.right_bumper) {
 
-            trigger.setPower(1.0);
+            trigger.setPower(-1.0);
 
         } else if (gamepad1.left_bumper) {
 
-            trigger.setPower(-1.0);
+            trigger.setPower(1.0);
 
         } else {
 

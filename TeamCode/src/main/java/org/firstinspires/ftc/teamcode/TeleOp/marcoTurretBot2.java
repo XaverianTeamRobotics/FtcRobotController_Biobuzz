@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.autonomous.Constants;
 
@@ -43,8 +44,15 @@ public class marcoTurretBot2 extends OpMode {
     // TURRET CALIBRATION
     // ==========================================
 
-    // Servo center position
+    // Servo and turret calibration
     private static final double SERVO_CENTER = 0.5;
+    private static final double TURRET_CENTER = 0.0;
+    private static final double TURRET_MIN = -Math.PI;
+    private static final double TURRET_MAX = Math.PI;
+    private static final double SERVO_MIN = 0.5 - (555.0 / 2500.0);
+    private static final double SERVO_MAX = 0.5 + (555.0 / 2500.0);
+    private static final double SERVO_PER_RADIAN = (555.0 / 2500.0) / Math.PI;
+    private static final double TURRET_OFFSET = 0.0;
 
     @Override
     public void init() {
@@ -94,7 +102,21 @@ public class marcoTurretBot2 extends OpMode {
 
         Pose robotPose = follower.pose();
 
-        servo.setPosition(getServoPose(robotPose.x(), robotPose.y(), robotPose.heading()));
+        double deltaX = TARGET_X - robotPose.x();
+        double deltaY = TARGET_Y - robotPose.y();
+        double targetBearing = Math.atan2(deltaY, deltaX);
+        double wrappedTurretAngle = wrapAroundCenter(
+                targetBearing - robotPose.heading() - TURRET_OFFSET
+        );
+        double servoPosition = getServoPose(
+                robotPose.x(), robotPose.y(), robotPose.heading()
+        );
+
+        servo.setPosition(servoPosition);
+        telemetry.addData("Turret target bearing (deg)", Math.toDegrees(targetBearing));
+        telemetry.addData("Turret angle (deg)", Math.toDegrees(wrappedTurretAngle));
+        telemetry.addData("Servo position", "%.3f", servoPosition);
+        telemetry.addData("Target distance (in)", Math.hypot(deltaX, deltaY));
 
         // ==========================================
         // INTAKE AND TRANSFER
@@ -170,10 +192,18 @@ public class marcoTurretBot2 extends OpMode {
 
 
     public double getServoPose(double x, double y, double heading) {
+        double targetBearing = Math.atan2(TARGET_Y - y, TARGET_X - x);
+        double turretAngle = wrapAroundCenter(targetBearing - heading - TURRET_OFFSET);
+        return turretAngleToServo(turretAngle);
+    }
 
-        double turretAngle = Math.atan2(y - TARGET_Y, x - TARGET_X) - heading;
-        double conversionFactor = (1110.0 * 2.75) / (2500.0 * 2 * Math.PI);
-        return turretAngle * conversionFactor;
+    private double wrapAroundCenter(double radians) {
+        double offset = Math.IEEEremainder(radians - TURRET_CENTER, 2.0 * Math.PI);
+        return Range.clip(TURRET_CENTER + offset, TURRET_MIN, TURRET_MAX);
+    }
 
+    private double turretAngleToServo(double turretRadians) {
+        double servoPosition = SERVO_CENTER + (turretRadians - TURRET_CENTER) * SERVO_PER_RADIAN;
+        return Range.clip(servoPosition, SERVO_MIN, SERVO_MAX);
     }
 }
