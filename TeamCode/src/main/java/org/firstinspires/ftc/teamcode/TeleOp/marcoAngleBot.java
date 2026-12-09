@@ -193,11 +193,11 @@ public class marcoAngleBot extends OpMode {
         // TRIGGER MOTOR
         // ==========================================
 
-        if (gamepad1.right_bumper) {
+        if (gamepad2.right_bumper) {
 
             trigger.setPower(-1.0);
 
-        } else if (gamepad1.left_bumper) {
+        } else if (gamepad2.left_bumper) {
 
             trigger.setPower(1.0);
 
@@ -210,19 +210,19 @@ public class marcoAngleBot extends OpMode {
         // LAUNCHER RPM CONTROL
         // ==========================================
 
-        if (gamepad1.dpad_down) {
+        if (gamepad2.dpad_down) {
 
             launchTargetRPM = 0.0;
 
-        } else if (gamepad1.dpad_up) {
+        } else if (gamepad2.dpad_up) {
 
             launchTargetRPM = LAUNCHER_TARGET_RPM;
 
-        } else if (gamepad1.dpad_left) {
+        } else if (gamepad2.dpad_left) {
 
             launchTargetRPM = LAUNCHER_TARGET_RPM * 0.9;
 
-        } else if (gamepad1.dpad_right) {
+        } else if (gamepad2.dpad_right) {
 
             launchTargetRPM = LAUNCHER_TARGET_RPM * 0.8;
         }
