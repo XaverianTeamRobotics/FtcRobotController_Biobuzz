@@ -53,6 +53,7 @@ public class marcoTurretBot2 extends OpMode {
     private static final double SERVO_MAX = 0.5 + (555.0 / 2500.0);
     private static final double SERVO_PER_RADIAN = (555.0 / 2500.0) / Math.PI;
     private static final double TURRET_OFFSET = 0.0;
+    private double mul = 1.0;
 
     @Override
     public void init() {
@@ -83,6 +84,7 @@ public class marcoTurretBot2 extends OpMode {
 
         launchTargetRPM = LAUNCHER_TARGET_RPM;
         launchPower = 0.0;
+        mul = 1.0;
     }
 
     @Override
@@ -93,9 +95,9 @@ public class marcoTurretBot2 extends OpMode {
         // ==========================================
 
         follower.manual(
-                gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
-                gamepad1.right_stick_x
+                -gamepad1.left_stick_y,
+                gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
         );
 
         follower.update();
@@ -162,22 +164,28 @@ public class marcoTurretBot2 extends OpMode {
         if (gamepad1.dpad_down) {
 
             launchTargetRPM = 0.0;
+            mul = 1.0;
 
         } else if (gamepad1.dpad_up) {
 
             launchTargetRPM = LAUNCHER_TARGET_RPM;
+            mul = 1.0;
 
         } else if (gamepad1.dpad_left) {
 
             launchTargetRPM = LAUNCHER_TARGET_RPM * 0.9;
+            mul = 1.0;
 
         } else if (gamepad1.dpad_right) {
 
             launchTargetRPM = LAUNCHER_TARGET_RPM * 0.8;
+            mul = 1.0;
+        } else if (gamepad1.y) {
+            mul = 1.5;
         }
 
         double targetTicksPerSec =
-                (launchTargetRPM / 60.0) * LAUNCHER_TICKS_PER_REV;
+                (launchTargetRPM / 60.0) * LAUNCHER_TICKS_PER_REV * mul;
 
         launch.setVelocity(targetTicksPerSec);
 
@@ -186,6 +194,14 @@ public class marcoTurretBot2 extends OpMode {
 
         telemetry.addData("Launcher Target RPM", launchTargetRPM);
         telemetry.addData("Launcher Actual RPM", "%.0f", currentRPM);
+        String payload = String.format(
+                java.util.Locale.US,
+                "##rs-tracking:pos.x=%.3f,pos.y=%.3f,pos.theta=%.3f,pos.turret_angle=%.3f##",
+                robotPose.x(), robotPose.y(), robotPose.heading(),
+                Math.toDegrees(wrappedTurretAngle)
+        );
+
+        telemetry.addData("rs-tracking", payload);
 
         telemetry.update();
     }
