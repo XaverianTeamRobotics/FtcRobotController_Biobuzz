@@ -44,14 +44,24 @@ public class marcoTurretBot2 extends OpMode {
     // TURRET CALIBRATION
     // ==========================================
 
-    // Servo and turret calibration
+    // Turret angle is relative to robot forward, so zero means straight ahead.
     private static final double SERVO_CENTER = 0.5;
     private static final double TURRET_CENTER = 0.0;
-    private static final double TURRET_MIN = -Math.PI;
-    private static final double TURRET_MAX = Math.PI;
-    private static final double SERVO_MIN = 0.5 - (555.0 / 2500.0);
-    private static final double SERVO_MAX = 0.5 + (555.0 / 2500.0);
-    private static final double SERVO_PER_RADIAN = (555.0 / 2500.0) / Math.PI;
+    // Both servo limits face backward, through opposite half-turn paths.
+    private static final double TURRET_SERVO_LEFT_LIMIT_ANGLE = TURRET_CENTER + Math.PI;
+    private static final double TURRET_SERVO_RIGHT_LIMIT_ANGLE = TURRET_CENTER - Math.PI;
+    private static final double TURRET_MIN = Math.min(
+            TURRET_SERVO_LEFT_LIMIT_ANGLE, TURRET_SERVO_RIGHT_LIMIT_ANGLE
+    );
+    private static final double TURRET_MAX = Math.max(
+            TURRET_SERVO_LEFT_LIMIT_ANGLE, TURRET_SERVO_RIGHT_LIMIT_ANGLE
+    );
+    private static final double TURRET_GEAR_RATIO = 1.0;
+    private static final double SERVO_UNITS_PER_TURRET_HALF_TURN = 555.0 / 2500.0;
+    private static final double SERVO_UNITS_PER_SERVO_RADIAN =
+            SERVO_UNITS_PER_TURRET_HALF_TURN / (TURRET_GEAR_RATIO * Math.PI);
+    private static final double SERVO_MIN = SERVO_CENTER - SERVO_UNITS_PER_TURRET_HALF_TURN;
+    private static final double SERVO_MAX = SERVO_CENTER + SERVO_UNITS_PER_TURRET_HALF_TURN;
     private static final double TURRET_OFFSET = 0.0;
 
     @Override
@@ -93,9 +103,9 @@ public class marcoTurretBot2 extends OpMode {
         // ==========================================
 
         follower.manual(
-                gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
-                gamepad1.right_stick_x
+                -gamepad1.left_stick_y,
+                gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
         );
 
         follower.update();
@@ -114,9 +124,20 @@ public class marcoTurretBot2 extends OpMode {
 
         servo.setPosition(servoPosition);
         telemetry.addData("Turret target bearing (deg)", Math.toDegrees(targetBearing));
-        telemetry.addData("Turret angle (deg)", Math.toDegrees(wrappedTurretAngle));
+        double turretFacingDegrees = Math.toDegrees(wrappedTurretAngle);
+        if (turretFacingDegrees < 0.0) {
+            turretFacingDegrees += 360.0;
+        }
+        String turretRoute = servoPosition <= SERVO_MIN + 1e-6
+                ? "Right turn (servo left limit)"
+                : servoPosition >= SERVO_MAX - 1e-6
+                ? "Left turn (servo right limit)"
+                : "Within servo travel";
+        telemetry.addData("Turret facing relative to robot (deg)", turretFacingDegrees);
+        telemetry.addData("Turret route", turretRoute);
         telemetry.addData("Servo position", "%.3f", servoPosition);
         telemetry.addData("Target distance (in)", Math.hypot(deltaX, deltaY));
+        telemetry.addData("Robot Heading", robotPose.heading());
 
         // ==========================================
         // INTAKE AND TRANSFER
@@ -199,11 +220,18 @@ public class marcoTurretBot2 extends OpMode {
 
     private double wrapAroundCenter(double radians) {
         double offset = Math.IEEEremainder(radians - TURRET_CENTER, 2.0 * Math.PI);
-        return Range.clip(TURRET_CENTER + offset, TURRET_MIN, TURRET_MAX);
+        return Range.clip(
+                TURRET_CENTER + offset,
+                TURRET_MIN,
+                TURRET_MAX
+        );
     }
 
     private double turretAngleToServo(double turretRadians) {
-        double servoPosition = SERVO_CENTER + (turretRadians - TURRET_CENTER) * SERVO_PER_RADIAN;
+        double servoPosition = SERVO_CENTER
+                + (turretRadians - TURRET_CENTER)
+                * TURRET_GEAR_RATIO
+                * SERVO_UNITS_PER_SERVO_RADIAN;
         return Range.clip(servoPosition, SERVO_MIN, SERVO_MAX);
     }
 }
