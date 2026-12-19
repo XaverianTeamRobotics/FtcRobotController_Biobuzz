@@ -17,7 +17,7 @@ public class marcoAngleBot extends OpMode {
 
     // Launcher constants
     private static final double LAUNCHER_TICKS_PER_REV = 28.0;
-    private static final double LAUNCHER_TARGET_RPM = 4000.0;
+    private static final double LAUNCHER_TARGET_RPM = 6000.0;
 
     public double launchTargetRPM = LAUNCHER_TARGET_RPM;
 

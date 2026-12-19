@@ -12,12 +12,14 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.autonomous.Constants;
 
+import java.lang.annotation.Target;
+
 @TeleOp(name = "19460 Main with Turret V2", group = "debug")
 public class marcoTurretBot2 extends OpMode {
 
     // Launcher constants
     private static final double LAUNCHER_TICKS_PER_REV = 28.0;
-    private static final double LAUNCHER_TARGET_RPM = 4000.0;
+    private static final double LAUNCHER_TARGET_RPM = 5000.0;
 
     public double launchTargetRPM = LAUNCHER_TARGET_RPM;
 
@@ -37,8 +39,8 @@ public class marcoTurretBot2 extends OpMode {
     private Servo servo;
 
     // Field target coordinates
-    private static final double TARGET_X = 84.0;
-    private static final double TARGET_Y = 53.0;
+    public static double TARGET_X = 84.0;
+    public static double TARGET_Y = 53.0;
 
     // ==========================================
     // TURRET CALIBRATION
@@ -57,7 +59,7 @@ public class marcoTurretBot2 extends OpMode {
             TURRET_SERVO_LEFT_LIMIT_ANGLE, TURRET_SERVO_RIGHT_LIMIT_ANGLE
     );
     private static final double TURRET_GEAR_RATIO = 1.0;
-    private static final double SERVO_UNITS_PER_TURRET_HALF_TURN = 555.0 / 2500.0;
+    private static final double SERVO_UNITS_PER_TURRET_HALF_TURN = 545.0 / 2500.0;
     private static final double SERVO_UNITS_PER_SERVO_RADIAN =
             SERVO_UNITS_PER_TURRET_HALF_TURN / (TURRET_GEAR_RATIO * Math.PI);
     private static final double SERVO_MIN = SERVO_CENTER - SERVO_UNITS_PER_TURRET_HALF_TURN;
@@ -140,6 +142,8 @@ public class marcoTurretBot2 extends OpMode {
         telemetry.addData("Servo position", "%.3f", servoPosition);
         telemetry.addData("Target distance (in)", Math.hypot(deltaX, deltaY));
         telemetry.addData("Robot Heading", robotPose.heading());
+        telemetry.addData("X:", robotPose.x());
+        telemetry.addData("Y:", robotPose.y());
 
         // ==========================================
         // INTAKE AND TRANSFER
@@ -225,6 +229,17 @@ public class marcoTurretBot2 extends OpMode {
         telemetry.addData("rs-tracking", payload);
 
         telemetry.update();
+
+        if (gamepad1.x){
+            follower.setX(70.7);
+            follower.setY(9.8);
+        }
+        if (robotPose.y()>=72.0){
+            TARGET_Y = 81.0;
+        }
+        if (robotPose.y()<72.0){
+            TARGET_Y = 53.0;
+        }
     }
 
 
