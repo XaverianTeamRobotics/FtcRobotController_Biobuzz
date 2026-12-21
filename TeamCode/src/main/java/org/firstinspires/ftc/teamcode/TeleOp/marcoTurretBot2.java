@@ -47,7 +47,7 @@ public class marcoTurretBot2 extends OpMode {
     // ==========================================
 
     // Turret angle is relative to robot forward, so zero means straight ahead.
-    private static final double SERVO_CENTER = 0.5;
+    private static final double SERVO_CENTER = 0.51;
     private static final double TURRET_CENTER = 0.0;
     // Both servo limits face backward, through opposite half-turn paths.
     private static final double TURRET_SERVO_LEFT_LIMIT_ANGLE = TURRET_CENTER + Math.PI;
@@ -59,7 +59,7 @@ public class marcoTurretBot2 extends OpMode {
             TURRET_SERVO_LEFT_LIMIT_ANGLE, TURRET_SERVO_RIGHT_LIMIT_ANGLE
     );
     private static final double TURRET_GEAR_RATIO = 1.0;
-    private static final double SERVO_UNITS_PER_TURRET_HALF_TURN = 545.0 / 2500.0;
+    private static final double SERVO_UNITS_PER_TURRET_HALF_TURN = 570.0 / 2500.0;
     private static final double SERVO_UNITS_PER_SERVO_RADIAN =
             SERVO_UNITS_PER_TURRET_HALF_TURN / (TURRET_GEAR_RATIO * Math.PI);
     private static final double SERVO_MIN = SERVO_CENTER - SERVO_UNITS_PER_TURRET_HALF_TURN;
