@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.autonomous.Constants;
+import org.firstinspires.ftc.teamcode.autonomous.mecConstants;
 
 @TeleOp(name = "Marco's Mecanum Bot with Servo", group = "debug")
 public class Mecbot_Servo extends OpMode {
@@ -27,8 +28,8 @@ public class Mecbot_Servo extends OpMode {
     private Servo servo;
 
     // Field target coordinates
-    private static final double TARGET_X = 84.0;
-    private static final double TARGET_Y = 53.0;
+    private static final double TARGET_X = 90.0;
+    private static final double TARGET_Y = 61.0;
 
     // ==========================================
     // TURRET CALIBRATION
@@ -40,7 +41,7 @@ public class Mecbot_Servo extends OpMode {
     @Override
     public void init() {
 
-        follower = Constants.create(hardwareMap);
+        follower = mecConstants.create(hardwareMap);
 
         servo = hardwareMap.get(Servo.class, "servo0");
 
@@ -58,7 +59,7 @@ public class Mecbot_Servo extends OpMode {
 
         follower.manual(
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
+                -gamepad1.left_stick_x,
                 -gamepad1.right_stick_x
         );
 
@@ -73,7 +74,7 @@ public class Mecbot_Servo extends OpMode {
         telemetry.addData("Servo Position", servo.getPosition());
         telemetry.addData("Robot X:", robotPose.x());
         telemetry.addData("Robot Y:", robotPose.y());
-
+        telemetry.addData("Robot Heading (Degrees)", robotPose.heading() * (180/Math.PI));
         telemetry.addData("Target distance (in)", Math.hypot(deltaX, deltaY));
 
         // ==========================================
@@ -85,6 +86,6 @@ public class Mecbot_Servo extends OpMode {
 
     private double angleToServo(double x, double y) {
         angleToTarget = Math.atan2(y - TARGET_Y, x - TARGET_X);
-        return ((((angleToTarget+Math.PI)/(2*Math.PI))/(4/2.75))+0.375);
+        return (-(((angleToTarget)/(2*Math.PI))/(4.9))+0.5);
     }
 }

@@ -76,6 +76,8 @@ public class marcoTurretBot2 extends OpMode {
 
         follower.setPose(new Pose(70.7, 9.8, Math.PI / 2.0));
 
+
+
         servo.setPosition(SERVO_CENTER);
 
         // Mechanism motors
