@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
 import com.qualcomm.robotcore.hardware.SwitchableLight;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-@TeleOp(name = "RubberbAndyBot", group = "teleop")
+@TeleOp(name = "RubberAndyBot", group = "teleop")
 public class Vector_Color_Test_Dec extends OpMode {
 
     private NormalizedColorSensor colorSensor;

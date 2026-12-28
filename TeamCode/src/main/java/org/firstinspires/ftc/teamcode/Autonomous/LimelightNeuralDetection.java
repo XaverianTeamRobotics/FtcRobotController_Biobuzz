@@ -3,11 +3,11 @@ package org.firstinspires.ftc.teamcode.autonomous;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import java.util.List;
 
-@TeleOp(name = "Limelight Neural Detection", group = "Vision")
+@Autonomous(name = "Limelight Neural Detection", group = "Autonomous")
 public class LimelightNeuralDetection extends LinearOpMode {
 
     private Limelight3A limelight;
@@ -26,6 +26,7 @@ public class LimelightNeuralDetection extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
+
             LLResult result = limelight.getLatestResult();
 
             if (result != null && result.isValid()) {
