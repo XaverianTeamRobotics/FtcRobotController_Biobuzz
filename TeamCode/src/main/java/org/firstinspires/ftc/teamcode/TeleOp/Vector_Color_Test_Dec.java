@@ -19,11 +19,6 @@ public class Vector_Color_Test_Dec extends OpMode {
     private NormalizedColorSensor colorSensor;
     final float[] hsvValues = new float[3];
 
-   // NormalizedColorSensor sensor = hardwareMap.get(NormalizedColorSensor.class, "colorSensor");
-
-     //float dist = ((OpticalDistanceSensor) sensor).getLightDetected();
-     //telemetry.addData("R/G/B", "%.2f %.2f %.2f", rgba.red, rgba.green, rgba.blue);
-    //telemetry.addData("Light", "%.3f", dist);
 
 
 
