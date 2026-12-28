@@ -13,13 +13,13 @@ import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
 import com.qualcomm.robotcore.hardware.SwitchableLight;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-@TeleOp(name = "RubberbAndyBot", group = "teleop")
+@TeleOp(name = "Vector Color Dec  ", group = "teleop")
 public class Vector_Color_Test_Dec extends OpMode {
 
     private NormalizedColorSensor colorSensor;
     final float[] hsvValues = new float[3];
 
-    NormalizedColorSensor sensor = hardwareMap.get(NormalizedColorSensor.class, "colorSensor");
+   // NormalizedColorSensor sensor = hardwareMap.get(NormalizedColorSensor.class, "colorSensor");
 
      //float dist = ((OpticalDistanceSensor) sensor).getLightDetected();
      //telemetry.addData("R/G/B", "%.2f %.2f %.2f", rgba.red, rgba.green, rgba.blue);
@@ -29,7 +29,7 @@ public class Vector_Color_Test_Dec extends OpMode {
 
     @Override
     public void init() {
-        colorSensor = hardwareMap.get(NormalizedColorSensor.class, "side_color");
+        colorSensor = hardwareMap.get(NormalizedColorSensor.class, "colorSensor");
         colorSensor.setGain(2);
 
         if (colorSensor instanceof SwitchableLight) {
@@ -40,7 +40,7 @@ public class Vector_Color_Test_Dec extends OpMode {
     @Override
     public void loop() {
 
-        NormalizedRGBA colors = sensor.getNormalizedColors();
+        NormalizedRGBA colors = colorSensor.getNormalizedColors();
         Color.colorToHSV(colors.toColor(), hsvValues);
 
         double distanceCm = Double.NaN;
@@ -56,6 +56,8 @@ public class Vector_Color_Test_Dec extends OpMode {
                 detected = "red";
             } else if (hue > 200 && hue < 260) {
                 detected = "blue";
+            } else if (hue >89 && hue < 95) {
+                detected = "yellow";
             }
         }
 
